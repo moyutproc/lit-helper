@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文献搜索 · 全能小王</title>
+  <link rel="stylesheet" href="search.css">
+  <script src="search.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>文献搜索</h1>
+      <form id="search-form" role="search">
+        <label for="query">标题、关键词、DOI、PMID、arXiv 编号或 PDF 链接</label>
+        <div class="query-row">
+          <input id="query" name="q" type="search" autocomplete="off" maxlength="1000"
+            placeholder="可粘贴论文链接或 PDF 直链" required autofocus>
+          <button type="submit" class="primary">搜索</button>
+        </div>
+        <label class="filter"><input id="only-oa" type="checkbox"> 仅开放获取</label>
+      </form>
+    </header>
+    <p id="status" role="status"></p>
+    <ol id="results" aria-label="搜索结果"></ol>
+    <div id="chinese-sources" class="actions"></div>
+    <nav id="pagination" aria-label="结果分页" hidden>
+      <button id="previous" type="button">上一页</button>
+      <span id="page-label"></span>
+      <button id="next" type="button">下一页</button>
+    </nav>
+  </main>
+</body>
+</html>
