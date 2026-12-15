@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>全能小王</title>
+  <style>
+    body{width:440px;margin:0;padding:12px 14px;font:13px/1.6 -apple-system,"Microsoft YaHei",sans-serif;color:#0f172a}
+    h1{font-size:15px;margin:0 0 2px}
+    .sub{font-size:11px;color:#64748b;margin-bottom:8px}
+    .card{margin-top:10px;padding:10px 12px;border:1px solid #e6e9ef;border-radius:10px;background:#f8fafc}
+    .card .t{font-weight:600;font-size:12px;margin-bottom:6px}
+    label{display:block;font-size:12px;color:#475569;margin-top:6px}
+    input[type=text],input[type=email],textarea{width:100%;box-sizing:border-box;padding:6px 8px;border:1px solid #d9dde5;border-radius:6px;font-size:12px;background:#fff}
+    textarea{min-height:74px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+    button{padding:7px 10px;border:0;border-radius:8px;background:#0f766e;color:#fff;font-size:13px;cursor:pointer}
+    button.ghost{background:#eef2f7;color:#0f766e}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+    .row button{flex:1}
+    .checks{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+    .checks label{display:flex;align-items:center;gap:4px;margin:0;font-size:12px}
+    label.inline{display:flex;align-items:center;gap:6px;margin-top:10px;font-size:12px}
+    .muted{color:#64748b;font-size:11px}
+    .item{border-top:1px dashed #e6e9ef;padding:8px 0}
+    .item:first-of-type{border-top:0}
+    .item .ttl{font-weight:600;font-size:12px}
+    .item .meta{font-size:11px;color:#64748b}
+    .item .acts{display:flex;gap:6px;margin-top:4px}
+    .item .acts button{font-size:11px;padding:3px 8px;border:1px solid #d9dde5;background:#fff;color:#0f172a;border-radius:6px}
+    .item .acts button.dl{background:#0f766e;border-color:#0f766e;color:#fff}
+    .tag{display:inline-block;font-size:10px;border-radius:4px;padding:1px 5px;background:#eef2f7;color:#475569;margin-right:4px}
+    .tag.ok{background:#e7f7ef;color:#15803d}
+    .tag.warn{background:#fff4e5;color:#b45309}
+    .hint{font-size:11px;color:#64748b;white-space:pre-line}
+    .err{color:#dc2626;font-size:11px}
+    a{color:#0f766e}
+  </style>
+</head>
+<body>
+  <h1>全能小王 <span id="extensionVersion" class="muted"></span></h1>
+  <div class="sub">中英文文献搜索 · 一键下载 PDF · 批量查询与 RIS 导出</div>
+
+  <div class="card">
+    <div class="t">按标题、DOI、PMID 或 PDF 链接查找</div>
+    <div class="row" style="margin-top:4px">
+      <input id="titleQuery" type="text" placeholder="粘贴标题、DOI、PMID 或 PDF 链接" style="flex:1;min-width:0" />
+      <button id="runTitle">查找并下载</button>
+    </div>
+    <div class="hint">匹配到论文或验证 PDF 链接后自动下载。</div>
+    <a id="openSearch" href="search.html" target="_blank" rel="noopener">打开文献搜索页</a>
+    <div id="titleResults"></div>
+  </div>
+
+  <div class="card">
+    <div class="t">当前页面</div>
+    <div class="row">
+      <button id="openPanel">在当前页打开面板</button>
+    </div>
+    <div class="hint" id="pageHint">在出版社/PubMed/DOI 页面点上面的按钮，或直接点页面右下角的「文」按钮。</div>
+  </div>
+
+  <div class="card">
+    <div class="t">批量查询（每行一个 DOI / DOI 链接，最多 100 条）</div>
+    <textarea id="batch" placeholder="10.1038/nature12373
+https://doi.org/10.1016/j.cell.2020.01.001"></textarea>
+    <div class="row">
+      <button id="runBatch">批量查找</button>
+      <button id="downloadAll" class="ghost">下载全部可用</button>
+      <button id="exportRis" class="ghost">导出 RIS</button>
+    </div>
+    <div class="checks" id="checks"></div>
+    <div id="batchResults"></div>
+  </div>
+
+  <div class="card">
+    <div class="t">设置</div>
+    <label>邮箱（Unpaywall 必填，真实邮箱；OpenAlex 礼貌池也会用）</label>
+    <input id="email" type="email" placeholder="you@example.com" />
+    <label>索取邮件署名（可选）</label>
+    <input id="signature" type="text" placeholder="张三 / XX 大学" />
+    <label>PDF 文件名模板</label>
+    <input id="filenameTemplate" type="text" placeholder="{author}_{year}_{title}" />
+    <label class="inline"><input type="checkbox" id="autoProbe" /> 进入论文页后自动查询（不弹窗，只更新悬浮按钮）</label>
+    <div class="row">
+      <button id="save">保存设置</button>
+      <button id="selfTest" class="ghost">测试下载权限</button>
+      <button id="clearHistory" class="ghost">清空历史</button>
+    </div>
+    <div class="hint" id="msg"></div>
+  </div>
+
+  <div class="card">
+    <div class="t">最近查询</div>
+    <div id="history" class="hint">暂无记录</div>
+    <div class="muted">仅本地保存最近 50 条，不上传任何数据。</div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
