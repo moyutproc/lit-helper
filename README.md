@@ -74,7 +74,7 @@ lit-helper/
 
 ```powershell
 node lit-helper/test/mock-api-server.mjs 8899
-cd E:\逆向工程\ai搜题\_test; node ..\lit-helper\test\e2e.mjs
+node lit-helper/test/e2e.mjs
 ```
 
 覆盖：自动探测（变绿/变灰、不弹窗）→ 点开即结果 → 一键下载（文件名/URL）→ **PDF 真伪校验（HTML 不落盘）**
