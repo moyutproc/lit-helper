@@ -1,0 +1,60 @@
+:root {
+  color-scheme: light;
+  --page: #f3f6fb;
+  --paper: #fff;
+  --ink: #19283c;
+  --citation: #52647a;
+  --rule: #cdd8e6;
+  --link: #284f9e;
+  --open: #1e6250;
+  --error: #971f25;
+  font: 16px/1.55 system-ui, "Microsoft YaHei UI", sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+body { margin: 0; }
+main { width: min(100% - 2rem, 52rem); margin: 3rem auto 4rem; }
+header { background: var(--paper); border: 1px solid var(--rule); padding: clamp(1rem, 4vw, 2.25rem); }
+h1 { margin: 0 0 1.15rem; font: 700 clamp(1.8rem, 4vw, 2.5rem)/1.2 Georgia, "Songti SC", SimSun, serif; }
+form > label { display: block; }
+.query-row { display: flex; gap: .5rem; margin: .35rem 0 .75rem; }
+input, button { font: inherit; }
+input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: .65rem .8rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: .25rem;
+}
+input[type="checkbox"] { accent-color: var(--link); }
+.filter, .citation, #status, .availability { color: var(--citation); font-size: .875rem; }
+button {
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--link);
+  border-radius: .25rem;
+  padding: .35rem .75rem;
+  cursor: pointer;
+}
+button.primary { color: white; background: var(--link); border-color: var(--link); }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+a { color: var(--link); text-underline-offset: .18em; }
+#status { min-height: 1.4em; margin: 1.15rem 0 .4rem; }
+#results { list-style: none; padding: 0; margin: 0; }
+#results > li { padding: 1rem 0; border-top: 1px solid var(--rule); overflow-wrap: anywhere; }
+.paper-title { margin: 0; font: 700 1.2rem/1.4 Georgia, "Songti SC", SimSun, serif; }
+.citation, .availability { margin: .3rem 0; }
+.availability[data-open="true"] { color: var(--open); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1rem; margin-top: .55rem; font-size: .875rem; }
+.feedback { margin: .35rem 0 0; font-size: .875rem; }
+[data-error="true"] { color: var(--error) !important; }
+nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; }
+[hidden] { display: none; }
+@media (max-width: 35rem) {
+  main { margin-top: 1rem; }
+  .query-row > button { padding-inline: .55rem; }
+}
